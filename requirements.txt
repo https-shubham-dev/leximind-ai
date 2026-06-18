@@ -1,0 +1,62 @@
+# ============================================================
+# LexiMind - Agentic Document Intelligence Assistant
+# requirements.txt — All dependencies explained
+# ============================================================
+
+# --- Core LLM Framework ---
+# LangChain: The "Spring Framework" of LLM applications.
+# Just like Spring wires your Java beans, LangChain chains
+# together LLMs, tools, memory, and retrievers.
+langchain==0.3.25
+langchain==0.3.25
+langchain-groq==0.2.3
+langchain-huggingface==0.1.2
+sentence-transformers==3.4.1
+langchain-community==0.3.24
+
+# --- Groq API ---
+# The LLM brain of our app. Groq handles:
+# (a) Generating text answers via ultra-fast LPU inference
+# NOTE: Groq does NOT provide embeddings, we use local models for that.
+# (accessed via langchain-groq)
+
+# --- Vector Store ---
+# FAISS: Facebook AI Similarity Search
+# An in-memory vector database for nearest-neighbor search.
+# Think of it as a HashMap<float[], Document> but for
+# semantic similarity instead of exact key matching.
+faiss-cpu==1.14.3
+
+# --- Firebase & Cloud Storage ---
+# firebase-admin is Google's official backend SDK for Python.
+# It gives us full control over Authentication and Firestore.
+# requests is needed to call the Firebase Auth REST API for login.
+firebase-admin==6.6.0
+requests==2.32.3
+
+# --- PDF Processing ---
+# PyPDF: Extracts raw text from PDF files.
+# Like Apache PDFBox in Java — reads binary PDF, gives text.
+pypdf==5.5.0
+
+# --- UI Framework ---
+# Streamlit: Turns Python scripts into web apps instantly.
+# No HTML/CSS/JS needed. Think of it as a very fast
+# internal tool builder.
+streamlit==1.45.1
+
+# --- Data Validation (for Structured Outputs) ---
+# Pydantic: Enforces data schemas in Python.
+# Like Java's @Valid / Bean Validation annotations.
+# We use it to ensure Gemini returns valid JSON for MCQs.
+pydantic==2.11.5
+
+# --- Environment Variable Management ---
+# python-dotenv: Reads your .env file into os.environ.
+# Like Spring's @Value("${API_KEY}") but for Python.
+python-dotenv==1.1.0
+
+# --- Text Processing ---
+# NOTE: tiktoken requires Rust compiler on Python 3.14 — excluded.
+# We estimate tokens with the formula: len(text) // 4 (good enough for dev).
+# In production on Python <=3.12, add: tiktoken==0.9.0

@@ -1,0 +1,31 @@
+# Python virtual environments
+venv/
+uv_env/
+Lib/
+Scripts/
+Include/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Firebase secrets
+firebase-adminsdk.json
+serviceAccountKey.json
+
+# Logs
+logs/
+
+# Streamlit cache
+.streamlit/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
